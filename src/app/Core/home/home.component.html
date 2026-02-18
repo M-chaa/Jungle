@@ -1,0 +1,193 @@
+<main class="home">
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1>Learn English Faster with Expert Tutors</h1>
+        <p>Live classes, personalized lessons, and real conversation practice.</p>
+        <div class="hero-actions">
+          <a routerLink="/register" [queryParams]="{role: 'student'}" class="cta-btn cta-primary">Start Learning</a>
+          <a routerLink="/register" [queryParams]="{role: 'tutor'}" class="cta-btn cta-secondary">Become a Tutor</a>
+        </div>
+        <p class="hero-trust">+2000 students • +150 tutors • 4.8★ rating</p>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-placeholder">Illustration Placeholder</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <div class="section-intro">
+      <h2>How It Works</h2>
+      <p>Simple steps to get started, whether you're learning or teaching.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn" [class.active]="activeTab === 'student'" (click)="switchTab('student')" data-tab="student">For Students</button>
+      <button class="tab-btn" [class.active]="activeTab === 'tutor'" (click)="switchTab('tutor')" data-tab="tutor">For Tutors</button>
+    </div>
+    <div class="tab-content" [class.active]="activeTab === 'student'" id="student-tab">
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Choose a tutor</h3>
+          <p>Browse profiles, read reviews, and find the perfect match for your goals.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Book a session</h3>
+          <p>Schedule classes at times that work for you, from anywhere in the world.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Learn & practice</h3>
+          <p>Join live sessions, complete exercises, and track your progress.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" [class.active]="activeTab === 'tutor'" id="tutor-tab">
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Create profile</h3>
+          <p>Set up your profile, add qualifications, and showcase your teaching style.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Set availability</h3>
+          <p>Choose your schedule and set your hourly rate. You're in control.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Get paid</h3>
+          <p>Receive secure payments after each session, directly to your account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="section-intro">
+      <h2>Everything You Need</h2>
+      <p>Powerful features designed for both students and tutors.</p>
+    </div>
+    <div class="features-split">
+      <div class="features-column">
+        <h3>For Students</h3>
+        <div class="feature-list">
+          <div class="feature-item">
+            <h4>Live 1-to-1 sessions</h4>
+            <p>Personalized lessons with expert tutors in real-time.</p>
+          </div>
+          <div class="feature-item">
+            <h4>Speaking practice</h4>
+            <p>Build confidence through conversation and pronunciation exercises.</p>
+          </div>
+          <div class="feature-item">
+            <h4>Progress tracking</h4>
+            <p>Monitor your improvement with detailed analytics and reports.</p>
+          </div>
+          <div class="feature-item">
+            <h4>Homework & quizzes</h4>
+            <p>Reinforce learning with assignments and interactive tests.</p>
+          </div>
+        </div>
+      </div>
+      <div class="features-column">
+        <h3>For Tutors</h3>
+        <div class="feature-list">
+          <div class="feature-item">
+            <h4>Flexible schedule</h4>
+            <p>Teach when it suits you, from anywhere in the world.</p>
+          </div>
+          <div class="feature-item">
+            <h4>Manage students</h4>
+            <p>Organize classes, track attendance, and communicate easily.</p>
+          </div>
+          <div class="feature-item">
+            <h4>Online classroom tools</h4>
+            <p>Interactive whiteboard, screen sharing, and file sharing.</p>
+          </div>
+          <div class="feature-item">
+            <h4>Secure payments</h4>
+            <p>Get paid automatically after each session, hassle-free.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUTORS PREVIEW -->
+  <section class="tutors-preview">
+    <div class="section-intro">
+      <h2>Meet Our Expert Tutors</h2>
+      <p>Experienced teachers ready to help you achieve your goals.</p>
+    </div>
+    <div class="tutors-grid">
+      <div class="tutor-card">
+        <div class="tutor-avatar">JD</div>
+        <h3>John Davis</h3>
+        <p class="tutor-accent">British English • C2</p>
+        <div class="tutor-rating">★★★★★ 4.9</div>
+        <p class="tutor-price">$25/hour</p>
+        <a routerLink="/register" [queryParams]="{role: 'student'}" class="tutor-btn">Book Now</a>
+      </div>
+      <div class="tutor-card">
+        <div class="tutor-avatar">SM</div>
+        <h3>Sarah Martinez</h3>
+        <p class="tutor-accent">American English • C2</p>
+        <div class="tutor-rating">★★★★★ 4.8</div>
+        <p class="tutor-price">$22/hour</p>
+        <a routerLink="/register" [queryParams]="{role: 'student'}" class="tutor-btn">Book Now</a>
+      </div>
+      <div class="tutor-card">
+        <div class="tutor-avatar">RK</div>
+        <h3>Robert Kim</h3>
+        <p class="tutor-accent">IELTS Specialist • C2</p>
+        <div class="tutor-rating">★★★★★ 5.0</div>
+        <p class="tutor-price">$30/hour</p>
+        <a routerLink="/register" [queryParams]="{role: 'student'}" class="tutor-btn">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-intro">
+      <h2>What Our Community Says</h2>
+      <p>Real stories from students who achieved their goals.</p>
+    </div>
+    <div class="testimonial-grid">
+      <article class="testimonial">
+        <p class="quote">
+          "In three months I went from being afraid to speak to leading meetings in English. My tutor was amazing!"
+        </p>
+        <p class="name">Sara, Business English Student</p>
+      </article>
+      <article class="testimonial">
+        <p class="quote">
+          "The combination of live sessions and practice exercises helped me get the IELTS score I needed for university."
+        </p>
+        <p class="name">Amine, IELTS Preparation</p>
+      </article>
+      <article class="testimonial">
+        <p class="quote">
+          "Teaching on Accent gives me flexibility and great students. The platform makes everything so easy."
+        </p>
+        <p class="name">Emma, English Tutor</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta">
+    <h2>Ready to Start?</h2>
+    <p>Join thousands of students and tutors learning and teaching English online.</p>
+    <div class="cta-actions">
+      <a routerLink="/register" [queryParams]="{role: 'student'}" class="cta-btn cta-primary">Start Learning</a>
+      <a routerLink="/register" [queryParams]="{role: 'tutor'}" class="cta-btn cta-secondary">Become a Tutor</a>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,43 @@
+<main class="login-page">
+  <div class="login-container">
+    <h1>Welcome back</h1>
+    <p class="login-intro">Sign in to continue to Accent.</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+        <span class="error" *ngIf="submitted && loginForm.get('email')?.invalid">
+          Please enter a valid email.
+        </span>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Your password"
+          autocomplete="current-password"
+        />
+        <span class="error" *ngIf="submitted && loginForm.get('password')?.invalid">
+          Please enter your password.
+        </span>
+      </div>
+      <button type="submit" class="submit-btn" [disabled]="loading">
+        {{ loading ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="register-link">
+      Don't have an account?
+      <a routerLink="/register">Sign up</a>
+    </p>
+  </div>
+</main>

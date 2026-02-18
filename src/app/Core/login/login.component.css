@@ -1,0 +1,101 @@
+.login-page {
+  min-height: 60vh;
+  background: #FDFCFC;
+  color: #081C31;
+  padding: 48px 24px 64px;
+}
+
+.login-container {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.login-container h1 {
+  margin-bottom: 8px;
+}
+
+.login-intro {
+  margin: 0 0 32px;
+  color: rgba(8, 28, 49, 0.78);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input {
+  padding: 12px 14px;
+  border: 1px solid rgba(8, 28, 49, 0.15);
+  border-radius: 12px;
+  font-size: 15px;
+  background: #ffffff;
+  color: #081C31;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #AA8733;
+  box-shadow: 0 0 0 3px rgba(170, 135, 51, 0.15);
+}
+
+.form-group .error {
+  font-size: 13px;
+  color: #c0392b;
+}
+
+.submit-btn {
+  margin-top: 8px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    #AA8733 0%,
+    rgba(170, 135, 51, 0.95) 100%
+  );
+  color: #FDFCFC;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #081C31;
+  box-shadow: 0 10px 24px rgba(8, 28, 49, 0.25);
+}
+
+.submit-btn:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.register-link {
+  margin-top: 24px;
+  text-align: center;
+  color: rgba(8, 28, 49, 0.78);
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #AA8733;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}

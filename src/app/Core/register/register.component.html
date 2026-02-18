@@ -1,0 +1,161 @@
+<main class="register-page">
+  <div class="register-container">
+    <!-- Role selector when no role in URL -->
+    <ng-container *ngIf="role === null">
+      <h1>Create your account</h1>
+      <p class="register-intro">Choose how you want to use Accent.</p>
+      <div class="role-cards">
+        <div class="role-card" (click)="setRole('student')">
+          <h2>I want to learn</h2>
+          <p>Create a student profile and start booking lessons with expert tutors.</p>
+          <span class="role-cta">Sign up as Student →</span>
+        </div>
+        <div class="role-card" (click)="setRole('tutor')">
+          <h2>I want to teach</h2>
+          <p>Apply to become a tutor. After approval, you can set your schedule and get paid.</p>
+          <span class="role-cta">Apply as Tutor →</span>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Student sign-up form -->
+    <ng-container *ngIf="role === 'student' && !studentSuccess">
+      <div class="form-header">
+        <a [routerLink]="['/register']" class="back-link">← Back</a>
+        <h1>Create your student profile</h1>
+        <p>Sign up and start learning with expert tutors.</p>
+      </div>
+      <form [formGroup]="studentForm" (ngSubmit)="onStudentSubmit()" class="register-form">
+        <div class="form-group">
+          <label for="student-name">Full name</label>
+          <input id="student-name" type="text" formControlName="fullName" placeholder="Your full name" />
+          <span class="error" *ngIf="studentSubmitted && studentForm.get('fullName')?.invalid">
+            Please enter your name (at least 2 characters).
+          </span>
+        </div>
+        <div class="form-group">
+          <label for="student-email">Email</label>
+          <input id="student-email" type="email" formControlName="email" placeholder="you@example.com" />
+          <span class="error" *ngIf="studentSubmitted && studentForm.get('email')?.invalid">
+            Please enter a valid email.
+          </span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="student-password">Password</label>
+            <input id="student-password" type="password" formControlName="password" placeholder="Min. 8 characters" />
+            <span class="error" *ngIf="studentSubmitted && studentForm.get('password')?.invalid">
+              Password must be at least 8 characters.
+            </span>
+          </div>
+          <div class="form-group">
+            <label for="student-confirm">Confirm password</label>
+            <input id="student-confirm" type="password" formControlName="confirmPassword" placeholder="Repeat password" />
+            <span class="error" *ngIf="studentSubmitted && studentForm.get('confirmPassword')?.touched && studentForm.errors?.['mismatch']">
+              Passwords do not match.
+            </span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="student-level">Current level (optional)</label>
+          <select id="student-level" formControlName="level">
+            <option value="">Select level</option>
+            <option value="beginner">Beginner (A1)</option>
+            <option value="elementary">Elementary (A2)</option>
+            <option value="intermediate">Intermediate (B1–B2)</option>
+            <option value="advanced">Advanced (C1–C2)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="student-goal">Goal (optional)</label>
+          <select id="student-goal" formControlName="goal">
+            <option value="">Select goal</option>
+            <option value="work">Work / Business</option>
+            <option value="travel">Travel</option>
+            <option value="exam">Exam (IELTS, TOEFL, etc.)</option>
+            <option value="general">General improvement</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">Create account & start learning</button>
+      </form>
+    </ng-container>
+
+    <!-- Student success -->
+    <div *ngIf="role === 'student' && studentSuccess" class="success-box">
+      <h2>Welcome to Accent!</h2>
+      <p>Your student profile is ready. You can now log in and start booking lessons.</p>
+      <button type="button" class="submit-btn" (click)="goToLogin()">Go to Login</button>
+    </div>
+
+    <!-- Tutor application form -->
+    <ng-container *ngIf="role === 'tutor' && !tutorPendingApproval">
+      <div class="form-header">
+        <a [routerLink]="['/register']" class="back-link">← Back</a>
+        <h1>Apply to become a tutor</h1>
+        <p>Submit your application. Our team will review it and get back to you within a few days.</p>
+      </div>
+      <form [formGroup]="tutorForm" (ngSubmit)="onTutorSubmit()" class="register-form">
+        <div class="form-group">
+          <label for="tutor-name">Full name</label>
+          <input id="tutor-name" type="text" formControlName="fullName" placeholder="Your full name" />
+          <span class="error" *ngIf="tutorSubmitted && tutorForm.get('fullName')?.invalid">
+            Please enter your name (at least 2 characters).
+          </span>
+        </div>
+        <div class="form-group">
+          <label for="tutor-email">Email</label>
+          <input id="tutor-email" type="email" formControlName="email" placeholder="you@example.com" />
+          <span class="error" *ngIf="tutorSubmitted && tutorForm.get('email')?.invalid">
+            Please enter a valid email.
+          </span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tutor-password">Password</label>
+            <input id="tutor-password" type="password" formControlName="password" placeholder="Min. 8 characters" />
+            <span class="error" *ngIf="tutorSubmitted && tutorForm.get('password')?.invalid">
+              Password must be at least 8 characters.
+            </span>
+          </div>
+          <div class="form-group">
+            <label for="tutor-confirm">Confirm password</label>
+            <input id="tutor-confirm" type="password" formControlName="confirmPassword" placeholder="Repeat password" />
+            <span class="error" *ngIf="tutorSubmitted && tutorForm.get('confirmPassword')?.touched && tutorForm.errors?.['mismatch']">
+              Passwords do not match.
+            </span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="tutor-qualifications">Qualifications</label>
+          <input id="tutor-qualifications" type="text" formControlName="qualifications" placeholder="e.g. TEFL, CELTA, degree in English" />
+          <span class="error" *ngIf="tutorSubmitted && tutorForm.get('qualifications')?.invalid">
+            Please list your teaching qualifications.
+          </span>
+        </div>
+        <div class="form-group">
+          <label for="tutor-experience">Teaching experience (min. 50 characters)</label>
+          <textarea id="tutor-experience" formControlName="experience" rows="4" placeholder="Describe your teaching experience, specializations, and approach..."></textarea>
+          <span class="error" *ngIf="tutorSubmitted && tutorForm.get('experience')?.invalid">
+            Please describe your experience (at least 50 characters).
+          </span>
+        </div>
+        <div class="form-group">
+          <label for="tutor-rate">Hourly rate (USD)</label>
+          <input id="tutor-rate" type="number" formControlName="hourlyRate" placeholder="25" min="1" step="1" />
+          <span class="error" *ngIf="tutorSubmitted && tutorForm.get('hourlyRate')?.invalid">
+            Please set your hourly rate.
+          </span>
+        </div>
+        <button type="submit" class="submit-btn">Submit application</button>
+      </form>
+    </ng-container>
+
+    <!-- Tutor pending approval -->
+    <div *ngIf="role === 'tutor' && tutorPendingApproval" class="success-box pending-box">
+      <h2>Application received</h2>
+      <p>Thank you for applying to become an Accent tutor. Our team will review your profile and get back to you within 2–3 business days.</p>
+      <p class="pending-note">You will receive an email once your account has been approved. Then you can log in, set your availability, and start teaching.</p>
+      <button type="button" class="submit-btn" (click)="goHome()">Back to Home</button>
+    </div>
+  </div>
+</main>

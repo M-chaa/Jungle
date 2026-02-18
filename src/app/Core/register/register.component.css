@@ -1,0 +1,196 @@
+.register-page {
+  min-height: 60vh;
+  background: #FDFCFC;
+  color: #081C31;
+  padding: 48px 24px 64px;
+}
+
+.register-container {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.register-container h1 {
+  margin-bottom: 8px;
+}
+
+.register-intro {
+  margin: 0 0 32px;
+  color: rgba(8, 28, 49, 0.78);
+}
+
+/* Role selector */
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.role-card {
+  background: #ffffff;
+  border: 2px solid rgba(8, 28, 49, 0.08);
+  border-radius: 20px;
+  padding: 28px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.role-card:hover {
+  border-color: #AA8733;
+  box-shadow: 0 10px 24px rgba(8, 28, 49, 0.08);
+}
+
+.role-card h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.role-card p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: rgba(8, 28, 49, 0.8);
+}
+
+.role-cta {
+  font-size: 14px;
+  font-weight: 600;
+  color: #AA8733;
+}
+
+/* Form header */
+.form-header {
+  margin-bottom: 28px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: rgba(8, 28, 49, 0.7);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: #AA8733;
+}
+
+.form-header h1 {
+  margin-bottom: 6px;
+}
+
+.form-header p {
+  margin: 0;
+  color: rgba(8, 28, 49, 0.78);
+}
+
+/* Form */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 14px;
+  border: 1px solid rgba(8, 28, 49, 0.15);
+  border-radius: 12px;
+  font-size: 15px;
+  background: #ffffff;
+  color: #081C31;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #AA8733;
+  box-shadow: 0 0 0 3px rgba(170, 135, 51, 0.15);
+}
+
+.form-group .error {
+  font-size: 13px;
+  color: #c0392b;
+}
+
+.submit-btn {
+  margin-top: 8px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #AA8733 0%, rgba(170, 135, 51, 0.95) 100%);
+  color: #FDFCFC;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
+}
+
+.submit-btn:hover {
+  background: #081C31;
+  box-shadow: 0 10px 24px rgba(8, 28, 49, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Success / Pending boxes */
+.success-box,
+.pending-box {
+  text-align: center;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 32px;
+  border: 1px solid rgba(8, 28, 49, 0.06);
+  box-shadow: 0 10px 30px rgba(8, 28, 49, 0.06);
+}
+
+.success-box h2,
+.pending-box h2 {
+  margin-bottom: 12px;
+}
+
+.success-box p,
+.pending-box p {
+  margin: 0 0 12px;
+  color: rgba(8, 28, 49, 0.8);
+}
+
+.pending-note {
+  margin-top: 16px;
+  padding: 16px;
+  background: rgba(170, 135, 51, 0.08);
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.success-box .submit-btn,
+.pending-box .submit-btn {
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .role-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

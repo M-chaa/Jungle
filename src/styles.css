@@ -1,0 +1,32 @@
+/* GLOBAL RESET & LAYOUT */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #FDFCFC;
+}
+
+app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+app-header {
+  flex-shrink: 0;
+}
+
+router-outlet {
+  flex: 1 0 auto;
+  display: block;
+}
+
+app-footer {
+  flex-shrink: 0;
+  margin-top: auto; /* push footer to bottom when content is short */
+}

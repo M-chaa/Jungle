@@ -1,0 +1,62 @@
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-col footer-col-helpful">
+        <h3 class="footer-heading">Helpful links</h3>
+        <ul class="footer-list">
+          <li><a routerLink="/about">About us</a></li>
+          <li><a routerLink="/courses">Courses</a></li>
+          <li><a routerLink="/teachers">Find tutors</a></li>
+          <li><a routerLink="/contact">Contact</a></li>
+          <li><a routerLink="/home">How it works</a></li>
+          <!-- Backoffice admin login: separate app -->
+          <li><a href="/admin" target="_blank" rel="noopener noreferrer">Admin login</a></li>
+          <li><a routerLink="/contact">Book a demo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-contact">
+        <h3 class="footer-heading">Contact</h3>
+        <ul class="footer-list">
+          <li><a routerLink="/contact">Contact us</a></li>
+          <li><a routerLink="/contact">Support</a></li>
+          <li><a routerLink="/contact">Partnership inquiries</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-cta">
+        <h3 class="footer-heading">New here?</h3>
+        <ul class="footer-list">
+          <li><a routerLink="/register" [queryParams]="{role: 'student'}">Start learning</a></li>
+          <li><a routerLink="/register" [queryParams]="{role: 'tutor'}">Become a tutor</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-right">
+        <h3 class="footer-heading">Follow us</h3>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link" aria-label="LinkedIn">in</a>
+          <a href="#" class="footer-social-link" aria-label="Instagram">ig</a>
+          <a href="#" class="footer-social-link" aria-label="Facebook">fb</a>
+          <a href="#" class="footer-social-link" aria-label="Twitter">tw</a>
+        </div>
+        <div class="footer-newsletter">
+          <p class="footer-newsletter-label">Subscribe to our newsletter</p>
+          <div class="footer-newsletter-form">
+            <input type="email" placeholder="Email*" class="footer-newsletter-input" />
+            <button type="button" class="footer-newsletter-btn">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© {{ year }} Accent. All rights reserved.</p>
+      <div class="footer-legal">
+        <a routerLink="/privacy">Privacy</a>
+        <span class="dot">•</span>
+        <a routerLink="/terms">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
